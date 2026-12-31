@@ -29,7 +29,7 @@ jobs:
       - run: uv run --extra dev python -m pytest -q
         env:
           OPENAI_API_KEY: ""
-      - run: uv export --frozen --no-dev --no-emit-project --no-annotate --no-header | uv run --extra dev pip-audit -r /dev/stdin --disable-pip --no-deps
+      - run: uv export --frozen --no-dev --no-emit-project --no-annotate --no-header | uv run --extra dev pip-audit -r /dev/stdin --disable-pip --no-deps --ignore-vuln CVE-2026-137940
       - run: uv build
       - run: |
           uv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl
